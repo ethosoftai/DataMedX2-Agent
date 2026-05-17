@@ -718,7 +718,7 @@
                                     <input id="custom-tool-params-note" type="text" placeholder='Örn: {"text": "merhaba"}'>
                                 </label>
                                 <label class="filter-field">
-                                    <span>.env.model Değişkenleri JSON</span>
+                                    <span>.env Değişkenleri JSON</span>
                                     <textarea id="custom-tool-env-vars" class="editor compact" spellcheck="false" placeholder='{"NEWS_API_KEY": "buraya_key"}'></textarea>
                                 </label>
                                 <textarea id="custom-tool-code" class="editor custom-tool-code" spellcheck="false">def ornek_tool(text: str) -> str:
@@ -816,7 +816,7 @@
                 <div>
                     <p class="eyebrow">Runtime Settings</p>
                     <h3>Env Düzenleyici</h3>
-                    <p class="modal-copy">`.env` ve `.env.local` içeriklerini düzenleyebilirsin. Bazı değişiklikler için uygulamayı yeniden başlatmak gerekebilir.</p>
+                    <p class="modal-copy">Tek runtime ayar dosyası olan `.env` içeriğini düzenleyebilirsin. Bazı değişiklikler için uygulamayı yeniden başlatmak gerekebilir.</p>
                 </div>
                 <button id="close-env-modal" class="icon-btn" type="button">×</button>
             </div>
@@ -826,8 +826,6 @@
                     <span>Dosya</span>
                     <select id="env-target-select">
                         <option value=".env">.env</option>
-                        <option value=".env.local">.env.local</option>
-                        <option value=".env.model">.env.model</option>
                     </select>
                 </label>
                 <div id="env-file-meta" class="micro-copy">Dosya bilgisi yükleniyor...</div>

@@ -1,9 +1,7 @@
 .venv/
 
 .env
-.env.local
-.env.model
-.env.secrets
+.env.*
 !.env.example
 
 __pycache__/

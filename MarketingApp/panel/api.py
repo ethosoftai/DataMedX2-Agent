@@ -52,8 +52,6 @@ CUSTOM_TOOLS_DIR = os.path.join(WORKSPACE_DIR, "custom_tools")
 ROLE_FILE = os.path.join(WORKSPACE_DIR, "role.md")
 ENV_FILES = {
     ".env": os.path.join(PROJECT_ROOT, ".env"),
-    ".env.local": os.path.join(PROJECT_ROOT, ".env.local"),
-    ".env.model": os.path.join(PROJECT_ROOT, ".env.model"),
 }
 
 # Ensure directories exist
@@ -521,14 +519,8 @@ def _resolve_env_target(target: str) -> tuple[str, str]:
 
 def _reload_runtime_env_files():
     env_path = ENV_FILES[".env"]
-    env_local_path = ENV_FILES[".env.local"]
-    env_model_path = ENV_FILES[".env.model"]
     if os.path.exists(env_path):
         load_dotenv(dotenv_path=env_path, override=True)
-    if os.path.exists(env_local_path):
-        load_dotenv(dotenv_path=env_local_path, override=True)
-    if os.path.exists(env_model_path):
-        load_dotenv(dotenv_path=env_model_path, override=True)
 
 
 def _busy_http_detail(snapshot: dict[str, Any]) -> dict[str, Any]:
@@ -642,7 +634,7 @@ def _build_tool_generator_live_context(helpers: dict[str, Any]) -> str:
 
     lines = [
         "Bu bolum her AI tool generate isteginde MarketingApp Agent Studio katalogundan canli uretilir; statik dokuman degildir.",
-        "Secret degerleri prompt'a alinmaz. API key ve token gibi degerler .env.model icinde tutulur; tool kodu os.getenv ile okur.",
+        "Secret degerleri prompt'a alinmaz. API key ve token gibi degerler .env icinde tutulur; tool kodu os.getenv ile okur.",
         "",
         "Onemli yollar:",
     ]
@@ -742,7 +734,7 @@ def _build_tool_generator_live_context(helpers: dict[str, Any]) -> str:
             "- Tool dosyalari workspace/custom_tools/ altina kaydedilir ve config/custom_tools.yaml ile kataloglanir.",
             "- Her custom tool ayni isimde tek ana Python fonksiyonu export etmeli.",
             "- Fonksiyon parametreleri basit tiplerle yazilmali; panel test_args JSON'unu bu imzaya gore test eder.",
-            "- Env gereksinimi varsa env_vars alaninda sadece degisken adlarini dondur; degerleri kullanicidan alip .env.model dosyasina yazacak panel akisi kullanilir.",
+            "- Env gereksinimi varsa env_vars alaninda sadece degisken adlarini dondur; degerleri kullanicidan alip .env dosyasina yazacak panel akisi kullanilir.",
         ]
     )
     return "\n".join(lines)[:12000]

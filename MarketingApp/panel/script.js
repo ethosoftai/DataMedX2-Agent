@@ -1667,7 +1667,7 @@ document.addEventListener("DOMContentLoaded", () => {
             code: dom.customToolCode.value,
         };
         try {
-            payload.env_vars = parseJsonField(dom.customToolEnvVars.value, ".env.model değişkenleri", {});
+            payload.env_vars = parseJsonField(dom.customToolEnvVars.value, ".env değişkenleri", {});
         } catch (error) {
             if (!silent) {
                 toast(error.message, "error");

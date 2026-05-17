@@ -35,17 +35,7 @@ _WEBSITE_PACKAGES_ROOT = _WORKSPACE_ROOT / "drafts" / "content_packages" / "Webs
 
 
 def _pexels_api_key() -> str:
-    env_key = (os.getenv("PEXELS_API_KEY") or "").strip()
-    if env_key:
-        return env_key
-
-    secrets_path = Path(__file__).resolve().parents[2] / ".env.secrets"
-    if not secrets_path.exists():
-        return ""
-    for line in secrets_path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("PEXELS_API_KEY="):
-            return line.split("=", 1)[1].strip()
-    return ""
+    return (os.getenv("PEXELS_API_KEY") or "").strip()
 
 
 def _bounded_per_page(per_page: int) -> int:

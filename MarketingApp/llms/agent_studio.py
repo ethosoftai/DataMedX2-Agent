@@ -30,7 +30,7 @@ SUBMODELS_INIT_PATH = SUBMODELS_DIR / "__init__.py"
 AGENTS_CONFIG_PATH = CONFIG_DIR / "agents.yaml"
 CUSTOM_TOOLS_CONFIG_PATH = CONFIG_DIR / "custom_tools.yaml"
 AGENT_PACKS_CONFIG_PATH = CONFIG_DIR / "agent_packs.yaml"
-MODEL_ENV_PATH = APP_DIR.parent / ".env.model"
+MODEL_ENV_PATH = APP_DIR.parent / ".env"
 
 AGENT_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{2,63}$")
 TOOL_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{2,63}$")

@@ -48,7 +48,7 @@ HEALTH_DATA_CSV=/path/to/hackathon_veri.csv
 
 ## Güvenlik Notu
 
-`.env`, `.env.local`, `.env.model` ve `.env.secrets` repoya eklenmez. Bu dosyalara API key, token ve yerel ayarlar yazılmalıdır. Örnek değişkenler için `.env.example` kullanılır.
+Runtime tek gerçek ayar dosyası olarak `.env` okur. `.env` repoya eklenmez; API key, token ve yerel ayarlar burada tutulur. GitHub'da sadece secretsız `.env.example` şablonu bulunur.
 
 ## Demo Prompt
 
